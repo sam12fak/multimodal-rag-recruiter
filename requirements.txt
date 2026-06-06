@@ -1,0 +1,26 @@
+# Core Flask Application
+Flask==3.0.3
+python-dotenv==1.0.1
+requests==2.32.3
+
+# PDF Processing
+PyMuPDF==1.24.10
+PyPDF2==3.0.1
+
+# OCR Processing
+PaddleOCR==2.8.1
+
+# Document Processing
+python-docx==1.1.2
+Pillow==10.4.0
+
+# Optional: For advanced OCR (if needed)
+# pytesseract==0.3.13
+
+# Optional: For RAG functionality (if using)
+# langchain==0.2.14
+# sentence-transformers==3.2.1
+# chromadb==0.5.5
+
+# Optional: For Catalyst integration (if using)
+# zcatalyst-sdk==1.2.0

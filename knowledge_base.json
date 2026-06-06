@@ -1,0 +1,77 @@
+{
+  "rules": [
+    {
+      "id": "hr-purchase-approval-001",
+      "name": "HR Purchase Approval",
+      "keywords": [
+        "purchase",
+        "approval",
+        "hr",
+        "employee",
+        "vendor",
+        "budget",
+        "manager"
+      ],
+      "required_fields": [
+        {
+          "name": "employee name",
+          "validation": "None"
+        },
+        {
+          "name": "employee id",
+          "validation": "Must Be Integer"
+        },
+        {
+          "name": "department",
+          "validation": "None"
+        },
+        {
+          "name": "purchase item",
+          "validation": "None"
+        },
+        {
+          "name": "item description",
+          "validation": "Min 10 Words"
+        },
+        {
+          "name": "purchase amount",
+          "validation": "Must Be Integer"
+        },
+        {
+          "name": "vendor name",
+          "validation": "None"
+        },
+        {
+          "name": "account number",
+          "validation": "Must Be Integer"
+        },
+        {
+          "name": "manager approval",
+          "validation": "None"
+        },
+        {
+          "name": "justification",
+          "validation": "Min 10 Words"
+        },
+        {
+          "name": "budget code",
+          "validation": "None"
+        },
+        {
+          "name": "attachment of quotation",
+          "validation": "None"
+        }
+      ],
+      "required_attachments": [
+        {
+          "name": "quotation",
+          "extension": ".pdf"
+        },
+        {
+          "name": "approval form",
+          "extension": ".pdf"
+        }
+      ]
+    }
+  ]
+}

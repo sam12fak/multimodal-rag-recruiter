@@ -1,0 +1,36 @@
+PRIYA SHARMA
+Email: priya.sharma@email.com | Phone: +91-9876543210
+
+OBJECTIVE
+AI/ML engineer with expertise in large language models, retrieval-augmented generation, and conversational AI. Looking for roles where I can build cutting-edge NLP systems.
+
+SKILLS
+Python, LangChain, LlamaIndex, RAG, Large Language Models (LLMs), Prompt Engineering, Vector Databases, ChromaDB, Pinecone, FAISS, Hugging Face, Transformers, FastAPI, Flask, Docker, AWS, GCP, MLOps, Weights & Biases
+
+EXPERIENCE
+AI Engineer — IntelliBot Labs (2022 – Present)
+- Built production RAG system serving 500+ enterprise customers using LangChain and ChromaDB
+- Fine-tuned Llama 2 and Mistral models for domain-specific question answering
+- Designed prompt engineering framework reducing hallucinations by 35%
+- Implemented vector search pipeline with hybrid retrieval (dense + sparse)
+
+ML Engineer — NeuralTech (2020 – 2022)
+- Developed text classification models using BERT and RoBERTa
+- Built conversational AI chatbot handling 100k+ monthly queries
+- Created MLOps pipelines using MLflow and Weights & Biases
+
+Research Intern — IISc Bangalore (2019 – 2020)
+- Published paper on attention mechanisms for low-resource NLP
+- Implemented novel transformer architecture for code generation
+
+EDUCATION
+M.Tech in Artificial Intelligence — IISc Bangalore (2018 – 2020)
+B.Tech in Computer Science — NIT Trichy (2014 – 2018)
+
+PROJECTS
+Enterprise RAG Platform — Multi-tenant RAG system with role-based access and citation tracking
+Code Assistant — Fine-tuned CodeLlama for automated code review and suggestions
+
+CERTIFICATIONS
+- Google Cloud Professional ML Engineer
+- DeepLearning.AI LLM Specialization

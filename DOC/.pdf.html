@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<!-- saved from url=(0082)file:///C:/Users/vijay/OneDrive/Documents/HITS/DOC/CHARTS/presentation-slides.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI HR Suite - Pitch Slides</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;800&display=swap');
+
+        :root {
+            --bg: #0a0c10;
+            --surface: #111318;
+            --border: #1e2330;
+            --db-color: #00d4aa;
+            --src-color: #6e8efb;
+            --llm-color: #f5a623;
+            --multi-color: #ff6b9d;
+            --cur-color: #c084fc;
+            --text: #ffffff;
+            --text-muted: #d1d5db;
+        }
+
+        body {
+            background-color: #050608;
+            margin: 0;
+            padding: 80px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 80px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .instructions {
+            color: #fff;
+            font-family: sans-serif;
+            text-align: center;
+            max-width: 800px;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* 16:9 Presentation Slide Container */
+        .slide {
+            width: 1920px;
+            height: 1080px;
+            background-color: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 100px 140px;
+            box-sizing: border-box;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+            transform-origin: top center;
+        }
+
+        /* Responsive scaling so it fits on normal screens but maintains 1920x1080 ratio internally */
+        @media (max-width: 2000px) {
+            .slide {
+                transform: scale(0.7);
+                margin-bottom: -324px;
+                /* Adjusting gap for scaled down slides */
+            }
+        }
+
+        @media (max-width: 1400px) {
+            .slide {
+                transform: scale(0.5);
+                margin-bottom: -540px;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .slide {
+                transform: scale(0.35);
+                margin-bottom: -702px;
+            }
+        }
+
+        /* Grid background matching charts */
+        .slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(110, 142, 251, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(110, 142, 251, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .eyebrow {
+            font-size: 20px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .title {
+            font-family: 'Syne', sans-serif;
+            font-size: 85px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #e8eaf0 30%, var(--src-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 30px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            max-width: 1400px;
+        }
+
+        .points {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin-top: 40px;
+        }
+
+        .point {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 24px 32px;
+            border-radius: 16px;
+        }
+
+        .point-icon {
+            font-size: 40px;
+            margin-top: -6px;
+        }
+
+        .point-text {
+            font-size: 26px;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        .point-text strong {
+            color: var(--src-color);
+            display: block;
+            margin-bottom: 8px;
+            font-size: 32px;
+            font-family: 'Syne', sans-serif;
+        }
+
+        /* Color Overrides for Sections */
+        .color-curator .title {
+            background: linear-gradient(135deg, #e8eaf0 30%, var(--cur-color) 100%);
+            -webkit-background-clip: text;
+        }
+
+        .color-curator .point-text strong {
+            color: var(--cur-color);
+        }
+
+        .color-curator .point {
+            border-color: rgba(192, 132, 252, 0.15);
+            background: rgba(192, 132, 252, 0.02);
+        }
+
+        .color-db .title {
+            background: linear-gradient(135deg, #e8eaf0 30%, var(--db-color) 100%);
+            -webkit-background-clip: text;
+        }
+
+        .color-db .point-text strong {
+            color: var(--db-color);
+        }
+
+        .color-db .point {
+            border-color: rgba(0, 212, 170, 0.15);
+            background: rgba(0, 212, 170, 0.02);
+        }
+
+        .color-src .title {
+            background: linear-gradient(135deg, #e8eaf0 30%, var(--src-color) 100%);
+            -webkit-background-clip: text;
+        }
+
+        .color-src .point-text strong {
+            color: var(--src-color);
+        }
+
+        .color-src .point {
+            border-color: rgba(110, 142, 251, 0.15);
+            background: rgba(110, 142, 251, 0.02);
+        }
+
+        .color-council .title {
+            background: linear-gradient(135deg, #e8eaf0 30%, var(--multi-color) 100%);
+            -webkit-background-clip: text;
+        }
+
+        .color-council .point-text strong {
+            color: var(--multi-color);
+        }
+
+        .color-council .point {
+            border-color: rgba(255, 107, 157, 0.15);
+            background: rgba(255, 107, 157, 0.02);
+        }
+
+        .slide-center {
+            text-align: center;
+        }
+
+        .slide-center .slide-content {
+            align-items: center;
+        }
+
+        .slide-center .title {
+            margin-bottom: 40px;
+        }
+
+        .slide-center .subtitle {
+            text-align: center;
+            margin: 0 auto;
+            color: var(--text);
+        }
+
+        .slide-center .subtitle-muted {
+            color: var(--text-muted);
+            font-size: 32px;
+            display: block;
+            margin-top: 32px;
+        }
+
+        /* Grid for Pillar Overview */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 50px;
+            width: 100%;
+        }
+
+        .pillar-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .pillar-icon {
+            font-size: 50px;
+        }
+
+        .pillar-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .pillar-desc {
+            font-size: 22px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .card-cur .pillar-title {
+            color: var(--cur-color);
+        }
+
+        .card-db .pillar-title {
+            color: var(--db-color);
+        }
+
+        .card-src .pillar-title {
+            color: var(--src-color);
+        }
+
+        .card-ccl .pillar-title {
+            color: var(--multi-color);
+        }
+
+        .card-cur {
+            border-color: rgba(192, 132, 252, 0.2);
+        }
+
+        .card-db {
+            border-color: rgba(0, 212, 170, 0.2);
+        }
+
+        .card-src {
+            border-color: rgba(110, 142, 251, 0.2);
+        }
+
+        .card-ccl {
+            border-color: rgba(255, 107, 157, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <!-- Slide 1: Title -->
+    <div class="slide slide-center">
+        <div class="slide-content">
+            <div class="eyebrow">Review - 2</div>
+            <div class="title" style="margin-bottom: 20px;">AI HR Suite</div>
+            <div class="subtitle" style="margin-bottom: 60px; color: var(--text);">Cognitive Agent for Automated
+                Document &amp; Data Curation</div>
+
+            <div style="display: flex; justify-content: space-around; font-family: &#39;JetBrains Mono&#39;, monospace; font-size: 20px; color: var(--text); line-height: 1.8; text-align: left; background: rgba(255,255,255,0.02); padding: 32px; border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; margin-top: 20px; width: 100%; max-width: 1200px;">
+                <!-- Team Members -->
+                <div>
+                    <div style="font-weight: 600; color: var(--cur-color); margin-bottom: 12px; font-size: 24px; text-transform: uppercase;">
+                        Team Members:
+                    </div>
+                    <div><strong style="color: var(--src-color);">HEMANT GARG</strong> - RA2212701010010</div>
+                    <div><strong style="color: var(--src-color);">KARAN PILLAI</strong> - RA2212701010013</div>
+                    <div><strong style="color: var(--src-color);">MUHAMMAD LUQMAAN R</strong> - RA2212701010024</div>
+                </div>
+
+                <!-- Project Details -->
+                <div>
+                    <div style="font-weight: 600; color: var(--multi-color); margin-bottom: 12px; font-size: 24px; text-transform: uppercase;">
+                        Project Details:
+                    </div>
+                    <div><strong style="color: var(--db-color);">Batch:</strong> MAI 7</div>
+                    <div><strong style="color: var(--db-color);">Course:</strong> 21AIP401L</div>
+                    <div><strong style="color: var(--db-color);">Guide:</strong> Dr. Navin K</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: The Problem -->
+    <div class="slide color-src">
+        <div class="slide-content">
+            <div class="eyebrow">The Challenge</div>
+            <div class="title">The Recruitment Bottleneck</div>
+            <div class="subtitle">Recruiters spend 80% of their time reading instead of interviewing.</div>
+
+            <div class="points">
+                <div class="point">
+                    <div class="point-icon">⏳</div>
+                    <div class="point-text">
+                        <strong>Manual Data Extraction</strong>
+                        Reviewing ad-hoc HR documents, invoices, and memos takes hours of mind-numbing manual data
+                        entry.
+                    </div>
+                </div>
+                <div class="point">
+                    <div class="point-icon">🔍</div>
+                    <div class="point-text">
+                        <strong>Broken Keyword Search</strong>
+                        Standard ATS keyword search misses perfect candidates simply due to synonyms or varying
+                        terminology formatting.
+                    </div>
+                </div>
+                <div class="point">
+                    <div class="point-icon">⚖️</div>
+                    <div class="point-text">
+                        <strong>Bias &amp; Fatigue</strong>
+                        Human recruiters get tired reading hundreds of resumes, leading to inconsistent and inherently
+                        biased hiring decisions.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: 4 Pillars Overview -->
+    <div class="slide slide-center color-src">
+        <div class="slide-content">
+            <div class="eyebrow">The Solution</div>
+            <div class="title">The 4 Pillars of the AI HR Suite</div>
+            <div class="subtitle" style="max-width:1600px;">An autonomous pipeline from document drop to final hiring
+                verdict.</div>
+
+            <div class="grid-4">
+                <div class="pillar-card card-cur">
+                    <div class="pillar-icon">📝</div>
+                    <div class="pillar-title">1. Cognitive Curator</div>
+                    <div class="pillar-desc">Stand-alone LLM document extraction for unstructured images and PDFs.</div>
+                </div>
+                <div class="pillar-card card-db">
+                    <div class="pillar-icon">🗄️</div>
+                    <div class="pillar-title">2. JD &amp; DB Ingestion</div>
+                    <div class="pillar-desc">Cloud-synced Job Description controller and Vector Database ingestion.
+                    </div>
+                </div>
+                <div class="pillar-card card-src">
+                    <div class="pillar-icon">🔍</div>
+                    <div class="pillar-title">3. Semantic RAG Search</div>
+                    <div class="pillar-desc">Meaning-based vector database matching instead of keyword search.</div>
+                </div>
+                <div class="pillar-card card-ccl">
+                    <div class="pillar-icon">⚖️</div>
+                    <div class="pillar-title">4. AI Council Rater</div>
+                    <div class="pillar-desc">Multi-agent autonomous evaluation and panel debate.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Pillar 1 -->
+    <div class="slide color-curator">
+        <div class="slide-content">
+            <div class="eyebrow">Pillar 1 Flow</div>
+            <div class="title">Cognitive Curator</div>
+            <div class="subtitle">Replaces manual OCR with LLM-powered intelligence for ad-hoc documents.</div>
+
+            <div class="points">
+                <div class="point">
+                    <div class="point-icon">💡</div>
+                    <div class="point-text">
+                        <strong>Dynamic Field Intelligence</strong>
+                        Upload any image/PDF and select a document template (e.g., Invoices, HR Approvals). The LLM
+                        parses the exact fields dictated by a dynamic checklist array natively.
+                    </div>
+                </div>
+                <div class="point">
+                    <div class="point-icon">🛡️</div>
+                    <div class="point-text">
+                        <strong>Automated Quality Control</strong>
+                        Assigns Confidence Scores (0-100%) so human operators only ever need to review edge-cases. It
+                        instantly generates beautiful HTML/JSON verification reports.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Pillar 2 -->
+    <div class="slide color-db">
+        <div class="slide-content">
+            <div class="eyebrow">Pillar 2 Flow</div>
+            <div class="title">JD Manager &amp; DB Ingestion</div>
+            <div class="subtitle">The control center for open roles and semantic knowledge storage.</div>
+
+            <div class="points">
+                <div class="point">
+                    <div class="point-icon">☁️</div>
+                    <div class="point-text">
+                        <strong>Google Sheets Synchronization</strong>
+                        Seamlessly pulls 'Active' job descriptions directly from the cloud into the Streamlit app state,
+                        acting as the single source of truth for current recruiter goals.
+                    </div>
+                </div>
+                <div class="point">
+                    <div class="point-icon">🧠</div>
+                    <div class="point-text">
+                        <strong>Deep Vector DB Ingestion</strong>
+                        Resumes are parsed and chunked. That chunked text is passed to SentenceTransformers to create
+                        deep semantic embeddings, stored locally in FAISS for instant retrieval.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Pillar 3 RAG -->
+    <div class="slide color-src">
+        <div class="slide-content">
+            <div class="eyebrow">Pillar 3 Flow</div>
+            <div class="title">Semantic RAG Search Pipeline</div>
+            <div class="subtitle">Why Retrieval-Augmented Generation is fundamentally superior.</div>
+
+            <div class="points" style="gap:24px;">
+                <div class="point" style="padding: 24px 40px;">
+                    <div class="point-icon">🎯</div>
+                    <div class="point-text">
+                        <strong style="font-size:32px; margin-bottom: 8px;">Contextual Accuracy</strong>
+                        Vector Embeddings capture semantic meaning. If a candidate writes <em>"Led frontend team"</em>,
+                        it correctly matches a JD asking for <em>"UI Leadership"</em>. Keyword search fails this.
+                    </div>
+                </div>
+                <div class="point" style="padding: 24px 40px;">
+                    <div class="point-icon">⚡</div>
+                    <div class="point-text">
+                        <strong style="font-size:32px; margin-bottom: 8px;">Cost &amp; Speed Efficiency</strong>
+                        It is impossible and too expensive to send 1,000 full resumes directly to an LLM. RAG
+                        pre-filters the top chunks locally using FAISS before making a fast Groq API call.
+                    </div>
+                </div>
+                <div class="point" style="padding: 24px 40px;">
+                    <div class="point-icon">🚧</div>
+                    <div class="point-text">
+                        <strong style="font-size:32px; margin-bottom: 8px;">Hallucination Guardrails</strong>
+                        Prevents fabrications by forcing the LLM to strictly cite the provided context chunks retrieved
+                        from the actual resume upload.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Pillar 4 Council -->
+    <div class="slide color-council">
+        <div class="slide-content">
+            <div class="eyebrow">Pillar 4 Flow</div>
+            <div class="title">The Autonomous AI Council</div>
+            <div class="subtitle">A candidate isn't judged by one model—they are judged by a panel of experts.</div>
+
+            <div class="points" style="gap:24px;">
+                <div class="point" style="padding: 24px 40px;">
+                    <div class="point-icon">1️⃣</div>
+                    <div class="point-text">
+                        <strong style="font-size:32px; margin-bottom: 8px;">Round 1: Independent Scoring</strong>
+                        Parallel analysis across models: Groq acts as the strict Tech Analyst. Gemini acts as the
+                        long-term Strategist. Ollama acts as the cultural Mentor.
+                    </div>
+                </div>
+                <div class="point" style="padding: 24px 40px;">
+                    <div class="point-icon">2️⃣</div>
+                    <div class="point-text">
+                        <strong style="font-size:32px; margin-bottom: 8px;">Round 2: Peer Debate</strong>
+                        Agents read each other's initial scores. They have the framework to agree, challenge, and revise
+                        their initial assumptions.
+                    </div>
+                </div>
+                <div class="point" style="padding: 24px 40px;">
+                    <div class="point-icon">3️⃣</div>
+                    <div class="point-text">
+                        <strong style="font-size:32px; margin-bottom: 8px;">Round 3: Chairman Synthesis</strong>
+                        A Chairman agent reads the entire debate log, calculates a mathematically sound Consensus Score,
+                        and authors a Final Hiring Verdict.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Custom Flowchart 1 -->
+    <div class="slide color-src" style="justify-content: flex-start; padding-top: 80px;">
+        <div class="slide-content" style="flex: 0 0 auto; margin-bottom: 40px;">
+            <div class="eyebrow">Architecture</div>
+            <div class="title" style="margin-bottom: 16px;">Master System Topology</div>
+            <div class="subtitle">End-to-end mapping from Streamlit UI to Python Core and external Data Stores.</div>
+        </div>
+        <!-- Paste Master Flowchart Image below this line in your presentation app -->
+    </div>
+
+    <!-- Slide 9: Custom Flowchart 2 -->
+    <div class="slide color-db" style="justify-content: flex-start; padding-top: 80px;">
+        <div class="slide-content" style="flex: 0 0 auto; margin-bottom: 40px;">
+            <div class="eyebrow">Architecture</div>
+            <div class="title" style="margin-bottom: 16px;">Processing Pipeline</div>
+            <div class="subtitle">Detailed execution path for the Document Parser, Chunker, and Multi-Rater Engine.
+            </div>
+        </div>
+        <!-- Paste Processing Pipeline Image below this line in your presentation app -->
+    </div>
+
+    <!-- Slide 10: Email parsing agent (GIF) -->
+    <div class="slide color-curator">
+        <div class="slide-content">
+            <div class="eyebrow">Autonomous Handling</div>
+            <div class="title">Email Parsing Agent</div>
+            <div class="subtitle" style="margin-bottom: 40px;">Automatically ingesting inbound applicant emails and
+                extracting metrics.</div>
+
+            <div style="display: flex; gap: 40px; align-items: center; width: 100%;">
+                <div style="flex: 1.5; display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.4); border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); overflow: hidden; height: 500px;">
+                    <img src="file:///C:/Users/vijay/OneDrive/Documents/HITS/DOC/SS/Untitled%20video%20-%20Made%20with%20Clipchamp.gif" style="max-width: 100%; max-height: 100%; object-fit: cover;">
+                </div>
+                <div style="flex: 1;">
+                    <div class="points" style="margin-top:0; gap: 20px;">
+                        <div class="point" style="padding: 24px;">
+                            <div class="point-icon">📩</div>
+                            <div class="point-text">
+                                <strong style="font-size:24px; margin-bottom:4px;">Gmail Trigger</strong>
+                                Listens for incoming resumes and automatically extracts the PDF attachment.
+                            </div>
+                        </div>
+                        <div class="point" style="padding: 24px;">
+                            <div class="point-icon">🧠</div>
+                            <div class="point-text">
+                                <strong style="font-size:24px; margin-bottom:4px;">Ollama Assessment</strong>
+                                Local LLM agents sequentially extract sender data, calculate general metrics, and
+                                compare against the JD.
+                            </div>
+                        </div>
+                        <div class="point" style="padding: 24px;">
+                            <div class="point-icon">🔀</div>
+                            <div class="point-text">
+                                <strong style="font-size:24px; margin-bottom:4px;">Verdict Routing</strong>
+                                Based on the LLM's status assessment, the workflow cleanly routes to a Pass or Fail
+                                action.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide color-src">
+        <div class="slide-content">
+            <div class="eyebrow">Communication</div>
+            <div class="title">Automated Offer &amp; Next Steps</div>
+            <div class="subtitle">AI Council directly triggers email workflows for successful candidates.</div>
+
+            <div style="display: flex; gap: 40px; margin-top: 40px; align-items: center;">
+                <div style="flex: 1;">
+                    <div class="points" style="margin-top:0;">
+                        <div class="point" style="padding: 32px 32px;">
+                            <div class="point-icon">📧</div>
+                            <div class="point-text">
+                                <strong style="font-size:28px; margin-bottom:8px;">Instant Outreach</strong>
+                                Shortlisted candidates instantly receive a personalized email detailing next steps and
+                                interview scheduling.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex: 1.8; display:flex; justify-content:center;">
+                    <img src="./AI HR Suite - R2_files/pass.jpeg" style="max-width: 100%; max-height: 600px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1);">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Email Automation (Reject) -->
+    <div class="slide color-council">
+        <div class="slide-content">
+            <div class="eyebrow">Communication</div>
+            <div class="title">Professional Rejection</div>
+            <div class="subtitle">Closing the loop automatically, protecting the employer brand.</div>
+
+            <div style="display: flex; gap: 40px; margin-top: 40px; align-items: center;">
+                <div style="flex: 1;">
+                    <div class="points" style="margin-top:0;">
+                        <div class="point" style="padding: 32px 32px;">
+                            <div class="point-icon">🛡️</div>
+                            <div class="point-text">
+                                <strong style="font-size:28px; margin-bottom:8px;">Graceful Closing</strong>
+                                Candidates who do not meet the consensus threshold are politely notified, preventing
+                                ghosting and maintaining a strong reputation.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex: 1.8; display:flex; justify-content:center;">
+                    <img src="./AI HR Suite - R2_files/rejection.jpeg" style="max-width: 100%; max-height: 600px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1);">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Slide 9: Conclusion -->
+    <div class="slide slide-center color-src">
+        <div class="slide-content">
+            <div class="eyebrow">Conclusion</div>
+            <div class="title">The Future of HR Automation</div>
+            <div class="subtitle" style="max-width:1600px;">We are ready to revolutionize internal workflow speed.</div>
+
+            <div class="grid-4" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="pillar-card card-src">
+                    <div class="pillar-icon">🚀</div>
+                    <div class="pillar-title">80% Faster</div>
+                    <div class="pillar-desc">Radically decreased time-to-hire by skipping manual text extraction and
+                        review.</div>
+                </div>
+                <div class="pillar-card card-src">
+                    <div class="pillar-icon">🔒</div>
+                    <div class="pillar-title">Zero Hallucinations</div>
+                    <div class="pillar-desc">Strict architectural reliance on local FAISS vector databases and retrieval
+                        grounding.</div>
+                </div>
+                <div class="pillar-card card-src">
+                    <div class="pillar-icon">🤝</div>
+                    <div class="pillar-title">Unbiased Verdicts</div>
+                    <div class="pillar-desc">Multi-Model panel-driven hiring decisions removing human fatigue bias.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</body></html>

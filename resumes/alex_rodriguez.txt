@@ -1,0 +1,38 @@
+ALEX RODRIGUEZ
+Email: alex.rodriguez@email.com | Phone: +1-555-0505
+Portfolio: alexrodriguez.dev
+
+SUMMARY
+DevOps and cloud infrastructure engineer with 5 years of experience in building and managing large-scale distributed systems. Expert in AWS, Kubernetes, and infrastructure as code.
+
+SKILLS
+AWS, Azure, GCP, Kubernetes, Docker, Terraform, Ansible, Jenkins, GitHub Actions, CI/CD, Linux, Bash, Python, Go, Prometheus, Grafana, ELK Stack, Nginx, HAProxy, Networking, Security
+
+EXPERIENCE
+Senior DevOps Engineer — ScaleForce (2022 – Present)
+- Managing infrastructure supporting 10M+ daily active users across 3 AWS regions
+- Reduced deployment time from 45 minutes to 5 minutes using GitOps and ArgoCD
+- Implemented zero-downtime deployments using blue-green and canary strategies
+- Built self-healing infrastructure with auto-scaling and health monitoring
+
+DevOps Engineer — CloudNine Technologies (2020 – 2022)
+- Designed and implemented CI/CD pipelines using Jenkins and GitHub Actions
+- Migrated on-premise infrastructure to AWS, reducing costs by 30%
+- Managed Kubernetes clusters with 200+ pods across multiple environments
+
+Systems Administrator — NetSecure (2019 – 2020)
+- Administered Linux servers and networking equipment
+- Implemented security hardening and monitoring using ELK Stack
+- Automated routine tasks using Bash and Python scripts
+
+EDUCATION
+B.S. in Information Technology — University of Texas at Austin (2015 – 2019)
+
+PROJECTS
+Infrastructure as Code Framework — Terraform modules for multi-cloud deployment
+Monitoring Platform — Full observability stack with Prometheus, Grafana, and PagerDuty
+
+CERTIFICATIONS
+- AWS DevOps Engineer Professional
+- Certified Kubernetes Administrator (CKA)
+- HashiCorp Certified Terraform Associate

@@ -1,0 +1,37 @@
+MICHAEL CHEN
+Email: m.chen@email.com | Phone: +1-555-0303
+GitHub: github.com/mchen-dev
+
+SUMMARY
+Full-stack developer with 6 years of experience building scalable web applications. Strong expertise in React, Node.js, and cloud infrastructure. Proven track record of leading engineering teams and delivering products used by millions.
+
+SKILLS
+JavaScript, TypeScript, React, Next.js, Node.js, Express, GraphQL, PostgreSQL, MongoDB, AWS, Docker, Kubernetes, CI/CD, Terraform, Redis, HTML/CSS, Tailwind CSS, Git
+
+EXPERIENCE
+Senior Full-Stack Engineer — CloudScale Inc. (2021 – Present)
+- Architected and built microservices platform handling 1M+ daily users
+- Led migration from monolith to microservices using Kubernetes and Docker
+- Implemented real-time features using WebSockets and Redis pub/sub
+- Mentored 5 junior developers and conducted code reviews
+
+Full-Stack Developer — WebWorks Studio (2019 – 2021)
+- Built customer-facing SaaS dashboard using React and Node.js
+- Designed and implemented RESTful and GraphQL APIs
+- Reduced page load time by 60% through code splitting and lazy loading
+
+Frontend Developer — Digital Agency Pro (2018 – 2019)
+- Developed responsive web applications using React and Redux
+- Implemented pixel-perfect designs from Figma mockups
+
+EDUCATION
+B.S. in Computer Engineering — MIT (2014 – 2018)
+GPA: 3.8/4.0
+
+PROJECTS
+E-commerce Platform — Full-stack Next.js app with Stripe payments and real-time inventory
+DevOps Dashboard — Kubernetes cluster monitoring tool with Grafana integration
+
+CERTIFICATIONS
+- AWS Solutions Architect Professional
+- Certified Kubernetes Administrator (CKA)

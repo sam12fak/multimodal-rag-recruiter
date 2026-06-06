@@ -1,0 +1,12 @@
+{
+  "responses": [
+    {
+      "question": "nothing",
+      "answer": "Based on the documents, here's what I found:\n\nSource: email.pdf\nI hope this message finds you well.\nI would like to request approval for the following purchase using the company account:\nPlease find attached the invoice/quotation for the purchase.\nKindly review and provide the necessary approval at your earliest convenience.\nThank you for your support.\nBest regards,\nRamesh Kumar\nIT Department\njust rewrite this\nHereʼs your rewritten email:\nDear HR Team,\nI hope you are doing well.\nI am writing to request your approval for the following purchase using the company account.\nPlease find the attached invoice/quotation for your reference.\nKindly review the details and provide approval at your earliest convenience.\nThank you for your assistance.\nBest regards,\nRamesh Kumar\nIT Department\nWould you like me to make this version more formal or keep it friendly?Dear HR Team,\n\n\nSource: invoice.pdf\n                    Tech Supplies Pvt Ltd\n             Invoice No: INV-2025-1024\n             Date: 09-Oct-2025\nBill To:\nCompany: ABC Technologies Pvt ...",
+      "sources": [
+        "email.pdf",
+        "invoice.pdf"
+      ]
+    }
+  ]
+}

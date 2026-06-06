@@ -1,0 +1,34 @@
+JOHN DOE
+Email: john.doe@email.com | Phone: +1-555-0101
+LinkedIn: linkedin.com/in/johndoe
+
+SUMMARY
+Experienced software engineer with 4+ years of expertise in Python development, NLP, and machine learning. Passionate about building AI-powered solutions and scalable backend systems.
+
+SKILLS
+Python, Natural Language Processing (NLP), TensorFlow, PyTorch, LangChain, FastAPI, Docker, PostgreSQL, Redis, Git, REST APIs, Scikit-learn, Pandas, NumPy, Hugging Face Transformers
+
+EXPERIENCE
+Senior Python Developer — TechCorp AI (2022 – Present)
+- Developed RAG-based document retrieval system using LangChain and ChromaDB
+- Built NLP pipelines for text classification and named entity recognition
+- Reduced query latency by 40% through Redis caching and async processing
+- Led team of 3 developers on customer-facing chatbot project
+
+Python Developer — DataSoft Inc. (2020 – 2022)
+- Built RESTful APIs using FastAPI serving 10k+ requests/day
+- Implemented text preprocessing and feature extraction pipelines
+- Deployed ML models using Docker and AWS ECS
+- Wrote unit tests achieving 92% code coverage
+
+EDUCATION
+B.Tech in Computer Science — Indian Institute of Technology (2016 – 2020)
+GPA: 8.7/10
+
+PROJECTS
+Resume Parser — Built an AI-powered resume parsing tool using spaCy and transformers
+Chatbot using RAG — Developed a retrieval-augmented chatbot with LangChain and Ollama
+
+CERTIFICATIONS
+- AWS Certified Developer Associate
+- Google TensorFlow Developer Certificate

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI HR Suite — Master System Architecture Flowchart</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;800&display=swap');
+
+    :root {
+      --bg: #0a0c10;
+      --surface: #111318;
+      --border: #1e2330;
+      --cur-color: #c084fc;
+      --cur-glow: rgba(192, 132, 252, 0.15);
+      --db-color: #00d4aa;
+      --db-glow: rgba(0, 212, 170, 0.15);
+      --src-color: #6e8efb;
+      --src-glow: rgba(110, 142, 251, 0.15);
+      --ccl-color: #fb7185;
+      --ccl-glow: rgba(251, 113, 133, 0.15);
+      --decision-color: #f5a623;
+      --decision-glow: rgba(245, 166, 35, 0.2);
+      --terminal-color: #ff6b9d;
+      --terminal-glow: rgba(255, 107, 157, 0.2);
+      --text: #e8eaf0;
+      --text-muted: #6b7280;
+      --connector: #2a3040;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(110, 142, 251, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(110, 142, 251, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      padding: 48px 24px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 56px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .header-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--src-color);
+      opacity: 0.8;
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 800;
+      background: linear-gradient(135deg, #e8eaf0 30%, var(--src-color) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .header-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+      animation: fadeDown 0.9s 0.1s ease both;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* 4-column pipeline layout */
+    .pipelines {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1100px) {
+      .pipelines {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .pipelines {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pipeline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .pipeline-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 6px 6px 0 0;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 0;
+    }
+
+    .pipeline-label.cur {
+      background: var(--cur-glow);
+      color: var(--cur-color);
+      border: 1px solid var(--cur-color);
+      border-bottom: none;
+    }
+
+    .pipeline-label.db {
+      background: var(--db-glow);
+      color: var(--db-color);
+      border: 1px solid var(--db-color);
+      border-bottom: none;
+    }
+
+    .pipeline-label.src {
+      background: var(--src-glow);
+      color: var(--src-color);
+      border: 1px solid var(--src-color);
+      border-bottom: none;
+    }
+
+    .pipeline-label.ccl {
+      background: var(--ccl-glow);
+      color: var(--ccl-color);
+      border: 1px solid var(--ccl-color);
+      border-bottom: none;
+    }
+
+    .pipeline-body {
+      width: 100%;
+      border-radius: 0 0 12px 12px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .pipeline-body.cur {
+      border: 1px solid rgba(192, 132, 252, 0.2);
+      background: linear-gradient(180deg, rgba(192, 132, 252, 0.05) 0%, transparent 100%);
+    }
+
+    .pipeline-body.db {
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      background: linear-gradient(180deg, rgba(0, 212, 170, 0.05) 0%, transparent 100%);
+    }
+
+    .pipeline-body.src {
+      border: 1px solid rgba(110, 142, 251, 0.2);
+      background: linear-gradient(180deg, rgba(110, 142, 251, 0.05) 0%, transparent 100%);
+    }
+
+    .pipeline-body.ccl {
+      border: 1px solid rgba(251, 113, 133, 0.2);
+      background: linear-gradient(180deg, rgba(251, 113, 133, 0.05) 0%, transparent 100%);
+    }
+
+    /* Nodes */
+    .node {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      line-height: 1.4;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+
+    .node:hover {
+      transform: translateY(-2px);
+    }
+
+    .node .node-file {
+      font-size: 9px;
+      opacity: 0.6;
+      display: block;
+      margin-bottom: 3px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .node .node-label {
+      font-weight: 600;
+      display: block;
+    }
+
+    /* Node types */
+    .node-process.cur {
+      background: rgba(192, 132, 252, 0.05);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      color: #e9d5ff;
+    }
+
+    .node-process.cur:hover {
+      box-shadow: 0 4px 15px rgba(192, 132, 252, 0.15);
+    }
+
+    .node-process.db {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #ccfbf1;
+    }
+
+    .node-process.db:hover {
+      box-shadow: 0 4px 15px rgba(0, 212, 170, 0.15);
+    }
+
+    .node-process.src {
+      background: rgba(110, 142, 251, 0.05);
+      border: 1px solid rgba(110, 142, 251, 0.3);
+      color: #e0e7ff;
+    }
+
+    .node-process.src:hover {
+      box-shadow: 0 4px 15px rgba(110, 142, 251, 0.15);
+    }
+
+    .node-process.ccl {
+      background: rgba(251, 113, 133, 0.05);
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      color: #ffe4e6;
+    }
+
+    .node-process.ccl:hover {
+      box-shadow: 0 4px 15px rgba(251, 113, 133, 0.15);
+    }
+
+    .node-decision {
+      background: rgba(245, 166, 35, 0.05);
+      border: 1px solid rgba(245, 166, 35, 0.35);
+      color: #fef08a;
+      clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+      padding: 10px 20px;
+    }
+
+    .node-decision:hover {
+      box-shadow: 0 4px 15px rgba(245, 166, 35, 0.2);
+    }
+
+    .node-terminal {
+      border-radius: 20px;
+      border: 1px solid rgba(255, 107, 157, 0.4);
+      background: rgba(255, 107, 157, 0.06);
+      color: #fecdd3;
+      font-size: 11px;
+      padding: 8px 16px;
+    }
+
+    .node-terminal:hover {
+      box-shadow: 0 4px 15px rgba(255, 107, 157, 0.2);
+    }
+
+    .node-terminal.success {
+      border-color: rgba(0, 212, 170, 0.5);
+      background: rgba(0, 212, 170, 0.08);
+      color: #a7f3e0;
+    }
+
+    .node-terminal.info {
+      border-color: rgba(110, 142, 251, 0.5);
+      background: rgba(110, 142, 251, 0.08);
+      color: #c7d2fe;
+    }
+
+    /* Connectors */
+    .connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      width: 100%;
+    }
+
+    .arrow-line {
+      width: 2px;
+      height: 18px;
+      background: linear-gradient(to bottom, var(--connector), rgba(42, 48, 64, 0.4));
+    }
+
+    .arrow-line.cur {
+      background: linear-gradient(to bottom, rgba(192, 132, 252, 0.3), rgba(192, 132, 252, 0.1));
+    }
+
+    .arrow-line.db {
+      background: linear-gradient(to bottom, rgba(0, 212, 170, 0.3), rgba(0, 212, 170, 0.1));
+    }
+
+    .arrow-line.src {
+      background: linear-gradient(to bottom, rgba(110, 142, 251, 0.3), rgba(110, 142, 251, 0.1));
+    }
+
+    .arrow-line.ccl {
+      background: linear-gradient(to bottom, rgba(251, 113, 133, 0.3), rgba(251, 113, 133, 0.1));
+    }
+
+    .arrow-head {
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 5px solid rgba(42, 48, 64, 0.8);
+    }
+
+    .arrow-head.cur {
+      border-top-color: rgba(192, 132, 252, 0.5);
+    }
+
+    .arrow-head.db {
+      border-top-color: rgba(0, 212, 170, 0.5);
+    }
+
+    .arrow-head.src {
+      border-top-color: rgba(110, 142, 251, 0.5);
+    }
+
+    .arrow-head.ccl {
+      border-top-color: rgba(251, 113, 133, 0.5);
+    }
+
+    /* Animations */
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-eyebrow">AI HR Suite Platform Flow</div>
+      <h1>Master System Architecture</h1>
+      <div class="header-sub">Document Data Extraction · Resume Vector Indexing · Semantic RAG Search · Autonomous AI
+        Council Rating</div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--cur-color)"></div>1. Cognitive Curator
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--db-color)"></div>2. Ingestion & DB
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--src-color)"></div>3. RAG Search Pipeline
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--ccl-color)"></div>4. AI Council Panel
+      </div>
+    </div>
+
+    <!-- 4-Column Layout -->
+    <div class="pipelines">
+
+      <!-- 1. Cognitive Curator -->
+      <div class="pipeline">
+        <div class="pipeline-label cur">1 📝 Cognitive Curator</div>
+        <div class="pipeline-body cur">
+
+          <div class="node node-process cur">
+            <span class="node-file">UI / main</span>
+            <span class="node-label">Upload Stand-alone Docs<br><span style="opacity:0.6; font-size:10px">(PDF, PNG,
+                JPEG)</span></span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line cur"></div>
+            <div class="arrow-head cur"></div>
+          </div>
+
+          <div class="node node-process cur">
+            <span class="node-file">PyPDF2 / OCR</span>
+            <span class="node-label">Extract Raw Document Text</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line cur"></div>
+            <div class="arrow-head cur"></div>
+          </div>
+
+          <div class="node node-process cur">
+            <span class="node-file">Groq API</span>
+            <span class="node-label">Generate Checklist Array<br><span style="opacity:0.6; font-size:10px">Based on
+                selected template</span></span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line cur"></div>
+            <div class="arrow-head cur"></div>
+          </div>
+
+          <div class="node node-process cur">
+            <span class="node-label">For Each Checklist Field:</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line cur"></div>
+            <div class="arrow-head cur"></div>
+          </div>
+
+          <div class="node node-process cur">
+            <span class="node-file">LLM Evaluator</span>
+            <span class="node-label">Extract Field Data &amp;<br>Assign Confidence Score</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line cur"></div>
+            <div class="arrow-head cur"></div>
+          </div>
+
+          <div class="node node-decision">
+            <span class="node-label">Merge Multi-Page PDFs?</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line cur"></div>
+            <div class="arrow-head cur"></div>
+          </div>
+
+          <div class="node node-process cur">
+            <span class="node-file">Report Engine</span>
+            <span class="node-label">Consolidate Missing/Found<br>Fields and Confidence</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line cur"></div>
+            <div class="arrow-head cur"></div>
+          </div>
+
+          <div class="node node-terminal success"
+            style="border-color:rgba(192,132,252,0.5); background:rgba(192,132,252,0.1); color:#e9d5ff;">
+            ✅ Output JSON / HTML Report
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2. JD Manager & Ingestion (DB) -->
+      <div class="pipeline" style="animation-delay: 0.3s;">
+        <div class="pipeline-label db">2 🗄️ JD &amp; DB Ingestion</div>
+        <div class="pipeline-body db">
+
+          <div class="node node-process db">
+            <span class="node-file">JD Manager (UI)</span>
+            <span class="node-label">Create/Select 'Active' JDs</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line db"></div>
+            <div class="arrow-head db"></div>
+          </div>
+
+          <div class="node node-process db">
+            <span class="node-file">Google Sheets API</span>
+            <span class="node-label">Sync Active JD Flags to Cloud</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line db"></div>
+            <div class="arrow-head db"></div>
+          </div>
+
+          <div style="height:2px; width:100%; border-bottom:1px dashed rgba(0,212,170,0.3); margin:10px 0;"></div>
+
+          <div class="node node-process db">
+            <span class="node-file">Database UI</span>
+            <span class="node-label">Upload Master Resume Dump</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line db"></div>
+            <div class="arrow-head db"></div>
+          </div>
+
+          <div class="node node-process db">
+            <span class="node-file">metadata_extractor.py</span>
+            <span class="node-label">Parse: Name, Skills, Years</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line db"></div>
+            <div class="arrow-head db"></div>
+          </div>
+
+          <div class="node node-process db">
+            <span class="node-file">chunker.py</span>
+            <span class="node-label">Divide Text into Dense Chunks</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line db"></div>
+            <div class="arrow-head db"></div>
+          </div>
+
+          <div class="node node-process db">
+            <span class="node-file">embeddings.py</span>
+            <span class="node-label">Generate Vector Embeddings<br><span
+                style="opacity:0.6; font-size:10px">SentenceTransformers</span></span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line db"></div>
+            <div class="arrow-head db"></div>
+          </div>
+
+          <div class="node node-terminal success">
+            💾 Save to FAISS / ChromaDB
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 3. Search Pipeline -->
+      <div class="pipeline" style="animation-delay: 0.4s;">
+        <div class="pipeline-label src">3 🔍 RAG Search Pipeline</div>
+        <div class="pipeline-body src">
+
+          <div class="node node-process src">
+            <span class="node-file">Search (UI)</span>
+            <span class="node-label">Pull 'Active' JDs from Sheets</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line src"></div>
+            <div class="arrow-head src"></div>
+          </div>
+
+          <div class="node node-process src">
+            <span class="node-file">embeddings.py</span>
+            <span class="node-label">Convert JD to Query Vector</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line src"></div>
+            <div class="arrow-head src"></div>
+          </div>
+
+          <div class="node node-process src">
+            <span class="node-file">retriever.py</span>
+            <span class="node-label">Similarity Search on VectorDB<br><span style="opacity:0.6; font-size:10px">Cosine
+                Distance Matching</span></span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line src"></div>
+            <div class="arrow-head src"></div>
+          </div>
+
+          <div class="node node-decision">
+            <span class="node-label">Matches ≥ Threshold?</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line src"></div>
+            <div class="arrow-head src"></div>
+          </div>
+
+          <div class="node node-process src">
+            <span class="node-file">rag_pipeline.py</span>
+            <span class="node-label">Group Context by Candidate &amp;<br>Sort by Similarity Score</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line src"></div>
+            <div class="arrow-head src"></div>
+          </div>
+
+          <div class="node node-process src">
+            <span class="node-file">Groq API</span>
+            <span class="node-label">Analyze Matches vs JD &amp;<br>Write Why They Match</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line src"></div>
+            <div class="arrow-head src"></div>
+          </div>
+
+          <div class="node node-terminal info">
+            ⚡ Return Ranked Candidates
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 4. AI Council -->
+      <div class="pipeline" style="animation-delay: 0.5s;">
+        <div class="pipeline-label ccl">4 ⚖️ AI Council Debate</div>
+        <div class="pipeline-body ccl">
+
+          <div class="node node-process ccl">
+            <span class="node-file">Council (UI)</span>
+            <span class="node-label">Dispatch top matched Resume<br>&amp; matched JD into Council</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line ccl"></div>
+            <div class="arrow-head ccl"></div>
+          </div>
+
+          <div class="node node-process ccl" style="padding:10px;">
+            <span class="node-label" style="margin-bottom:6px;"><b>ROUND 1: Independent Scoring</b></span>
+            <span style="font-size:9.5px; opacity:0.8; display:block;">🔵 Groq (Tech Analyst)</span>
+            <span style="font-size:9.5px; opacity:0.8; display:block;">🟣 Gemini (Strategist)</span>
+            <span style="font-size:9.5px; opacity:0.8; display:block;">🟠 Ollama (Mentor)</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line ccl"></div>
+            <div class="arrow-head ccl"></div>
+          </div>
+
+          <div class="node node-process ccl" style="padding:10px;">
+            <span class="node-label" style="margin-bottom:6px;"><b>ROUND 2: Debate &amp; Response</b></span>
+            <span style="font-size:9.5px; opacity:0.8;">Agents read each others' score,<br>Agrees / Challenges /
+              Revises</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line ccl"></div>
+            <div class="arrow-head ccl"></div>
+          </div>
+
+          <div class="node node-process ccl" style="padding:10px;">
+            <span class="node-label" style="margin-bottom:6px;"><b>ROUND 3: Chairman Synthesis</b></span>
+            <span style="font-size:9.5px; opacity:0.8;">👑 Chairman (Groq) synthesizes<br>debate to Final Score &amp;
+              Verdict</span>
+          </div>
+          <div class="connector">
+            <div class="arrow-line ccl"></div>
+            <div class="arrow-head ccl"></div>
+          </div>
+
+          <div class="node node-terminal success"
+            style="border-color:rgba(251,113,133,0.5); background:rgba(251,113,133,0.1); color:#ffe4e6;">
+            🎯 Final Hiring Decision Output
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- end .pipelines -->
+
+    <!-- Footer -->
+    <div
+      style="text-align:center; margin-top:48px; font-size:11.5px; color:var(--text-muted); letter-spacing:0.06em; opacity:0.6;">
+      AI HR Suite Master Pipeline Flowchart · End-to-End Recruitment Automation
+    </div>
+
+  </div>
+</body>
+
+</html>

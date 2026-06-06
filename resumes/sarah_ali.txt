@@ -1,0 +1,32 @@
+SARAH ALI
+Email: sarah.ali@email.com | Phone: +1-555-0202
+
+OBJECTIVE
+Data scientist seeking challenging roles in machine learning and deep learning with a focus on computer vision and medical imaging applications.
+
+SKILLS
+Python, Machine Learning, Deep Learning, Computer Vision, TensorFlow, Keras, OpenCV, Scikit-learn, Pandas, SQL, Tableau, R, MATLAB, Data Visualization, Statistical Analysis
+
+EXPERIENCE
+Data Scientist — HealthTech Solutions (2021 – Present)
+- Developed deep learning models for medical image classification with 94% accuracy
+- Built automated data pipelines processing 50GB+ daily medical records
+- Created interactive dashboards using Tableau for clinical performance tracking
+- Published 2 research papers on AI-assisted diagnosis
+
+Junior Data Scientist — Analytics Corp (2019 – 2021)
+- Performed exploratory data analysis on customer behavior datasets
+- Built predictive models for customer churn with 88% accuracy
+- Automated weekly reports using Python and SQL
+
+EDUCATION
+M.Sc in Data Science — Stanford University (2017 – 2019)
+B.Sc in Statistics — University of Chicago (2013 – 2017)
+
+PROJECTS
+Medical Image Classifier — CNN-based tumor detection system using PyTorch
+Customer Segmentation — K-means clustering on e-commerce transaction data
+
+CERTIFICATIONS
+- Google Professional Data Engineer
+- Deep Learning Specialization (Coursera)

@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Technical Architecture Flowchart</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;800&display=swap');
+
+        :root {
+            --bg: #0a0c10;
+            --surface: #111318;
+            --border: #1e2330;
+            --db-color: #00d4aa;
+            --db-glow: rgba(0, 212, 170, 0.15);
+            --src-color: #6e8efb;
+            --src-glow: rgba(110, 142, 251, 0.15);
+            --llm-color: #f5a623;
+            --llm-glow: rgba(245, 166, 35, 0.2);
+            --multi-color: #ff6b9d;
+            --multi-glow: rgba(255, 107, 157, 0.2);
+            --text: #e8eaf0;
+            --text-muted: #6b7280;
+            --connector: #2a3040;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Grid background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(110, 142, 251, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(110, 142, 251, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            padding: 48px 24px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 56px;
+            animation: fadeDown 0.8s ease both;
+        }
+
+        .header-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--src-color);
+            opacity: 0.8;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(24px, 3.5vw, 36px);
+            font-weight: 800;
+            background: linear-gradient(135deg, #e8eaf0 30%, var(--src-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .header-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+            animation: fadeDown 0.9s 0.1s ease both;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        /* 4-column pipeline layout */
+        .pipelines {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 1100px) {
+            .pipelines {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .pipelines {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pipeline {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            animation: fadeUp 0.8s 0.2s ease both;
+        }
+
+        .pipeline-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            border-radius: 6px 6px 0 0;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .pipeline-label.db {
+            background: var(--db-glow);
+            color: var(--db-color);
+            border: 1px solid var(--db-color);
+            border-bottom: none;
+        }
+
+        .pipeline-label.src {
+            background: var(--src-glow);
+            color: var(--src-color);
+            border: 1px solid var(--src-color);
+            border-bottom: none;
+        }
+
+        .pipeline-label.llm {
+            background: var(--llm-glow);
+            color: var(--llm-color);
+            border: 1px solid var(--llm-color);
+            border-bottom: none;
+        }
+
+        .pipeline-label.multi {
+            background: var(--multi-glow);
+            color: var(--multi-color);
+            border: 1px solid var(--multi-color);
+            border-bottom: none;
+        }
+
+        .pipeline-body {
+            width: 100%;
+            border-radius: 0 0 12px 12px;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .pipeline-body.db {
+            border: 1px solid rgba(0, 212, 170, 0.2);
+            background: linear-gradient(180deg, rgba(0, 212, 170, 0.05) 0%, transparent 100%);
+        }
+
+        .pipeline-body.src {
+            border: 1px solid rgba(110, 142, 251, 0.2);
+            background: linear-gradient(180deg, rgba(110, 142, 251, 0.05) 0%, transparent 100%);
+        }
+
+        .pipeline-body.llm {
+            border: 1px solid rgba(245, 166, 35, 0.2);
+            background: linear-gradient(180deg, rgba(245, 166, 35, 0.05) 0%, transparent 100%);
+        }
+
+        .pipeline-body.multi {
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            background: linear-gradient(180deg, rgba(255, 107, 157, 0.05) 0%, transparent 100%);
+        }
+
+        /* Nodes */
+        .node {
+            position: relative;
+            width: 100%;
+            max-width: 280px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            line-height: 1.4;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: default;
+        }
+
+        .node:hover {
+            transform: translateY(-2px);
+        }
+
+        .node .node-file {
+            font-size: 9px;
+            opacity: 0.6;
+            display: block;
+            margin-bottom: 3px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .node .node-label {
+            font-weight: 600;
+            display: block;
+        }
+
+        /* Node types */
+        .node-process.db {
+            background: rgba(0, 212, 170, 0.05);
+            border: 1px solid rgba(0, 212, 170, 0.3);
+            color: #ccfbf1;
+        }
+
+        .node-process.db:hover {
+            box-shadow: 0 4px 15px rgba(0, 212, 170, 0.15);
+        }
+
+        .node-process.src {
+            background: rgba(110, 142, 251, 0.05);
+            border: 1px solid rgba(110, 142, 251, 0.3);
+            color: #e0e7ff;
+        }
+
+        .node-process.src:hover {
+            box-shadow: 0 4px 15px rgba(110, 142, 251, 0.15);
+        }
+
+        .node-process.llm {
+            background: rgba(245, 166, 35, 0.05);
+            border: 1px solid rgba(245, 166, 35, 0.3);
+            color: #fef08a;
+        }
+
+        .node-process.llm:hover {
+            box-shadow: 0 4px 15px rgba(245, 166, 35, 0.15);
+        }
+
+        .node-process.multi {
+            background: rgba(255, 107, 157, 0.05);
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            color: #fce7f3;
+        }
+
+        .node-process.multi:hover {
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.15);
+        }
+
+        .node-decision {
+            background: rgba(245, 166, 35, 0.05);
+            border: 1px solid rgba(245, 166, 35, 0.35);
+            color: #fef08a;
+            clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+            padding: 10px 20px;
+        }
+
+        .node-decision:hover {
+            box-shadow: 0 4px 15px rgba(245, 166, 35, 0.2);
+        }
+
+        .node-terminal {
+            border-radius: 20px;
+            border: 1px solid rgba(255, 107, 157, 0.4);
+            background: rgba(255, 107, 157, 0.06);
+            color: #fecdd3;
+            font-size: 11px;
+            padding: 8px 16px;
+        }
+
+        .node-terminal:hover {
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.2);
+        }
+
+        .node-terminal.success {
+            border-color: rgba(0, 212, 170, 0.5);
+            background: rgba(0, 212, 170, 0.08);
+            color: #a7f3e0;
+        }
+
+        .node-terminal.info {
+            border-color: rgba(110, 142, 251, 0.5);
+            background: rgba(110, 142, 251, 0.08);
+            color: #c7d2fe;
+        }
+
+        /* Connectors */
+        .connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            width: 100%;
+        }
+
+        .arrow-line {
+            width: 2px;
+            height: 18px;
+            background: linear-gradient(to bottom, var(--connector), rgba(42, 48, 64, 0.4));
+        }
+
+        .arrow-line.db {
+            background: linear-gradient(to bottom, rgba(0, 212, 170, 0.3), rgba(0, 212, 170, 0.1));
+        }
+
+        .arrow-line.src {
+            background: linear-gradient(to bottom, rgba(110, 142, 251, 0.3), rgba(110, 142, 251, 0.1));
+        }
+
+        .arrow-line.llm {
+            background: linear-gradient(to bottom, rgba(245, 166, 35, 0.3), rgba(245, 166, 35, 0.1));
+        }
+
+        .arrow-line.multi {
+            background: linear-gradient(to bottom, rgba(255, 107, 157, 0.3), rgba(255, 107, 157, 0.1));
+        }
+
+        .arrow-head {
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 5px solid rgba(42, 48, 64, 0.8);
+        }
+
+        .arrow-head.db {
+            border-top-color: rgba(0, 212, 170, 0.5);
+        }
+
+        .arrow-head.src {
+            border-top-color: rgba(110, 142, 251, 0.5);
+        }
+
+        .arrow-head.llm {
+            border-top-color: rgba(245, 166, 35, 0.5);
+        }
+
+        .arrow-head.multi {
+            border-top-color: rgba(255, 107, 157, 0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-eyebrow">Technical Flow Analysis</div>
+            <h1>RAG Resume Pipeline Architecture</h1>
+            <div class="header-sub">Detailed Data Flow from Document Ingestion to Multi-LLM Rating</div>
+        </div>
+
+        <!-- Why RAG is Used -->
+        <div
+            style="background: rgba(110, 142, 251, 0.05); border: 1px solid rgba(110, 142, 251, 0.2); border-radius: 12px; padding: 24px 32px; max-width: 900px; margin: 0 auto 48px auto; animation: fadeDown 0.85s 0.05s ease both;">
+            <h3
+                style="font-family: 'Syne', sans-serif; font-size: 16px; color: var(--src-color); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                Why Use Retrieval-Augmented Generation (RAG)?
+            </h3>
+            <ul
+                style="font-size: 13px; color: var(--text-muted); line-height: 1.6; padding-left: 20px; display: flex; flex-direction: column; gap: 12px;">
+                <li style="padding-left: 8px;">
+                    <strong style="color: var(--text);">Contextual Accuracy:</strong>
+                    Unlike standard Keyword Search (which relies on exact text matches), Vector Embeddings capture the
+                    <em>semantic meaning</em> of a resume. A candidate might write "Led frontend team" and match a JD
+                    asking for "UI Leadership".
+                </li>
+                <li style="padding-left: 8px;">
+                    <strong style="color: var(--text);">Cost &amp; Speed Efficiency:</strong>
+                    Instead of sending 1,000 full resumes to an LLM (which is slow, expensive, and exceeds token
+                    limits), RAG quickly pre-filters the top chunks locally using FAISS before invoking the Groq LLM
+                    API.
+                </li>
+                <li style="padding-left: 8px;">
+                    <strong style="color: var(--text);">Hallucination Guardrails:</strong>
+                    By explicitly providing the LLM with direct, cited context chunks from the candidate's actual resume
+                    within the prompt, the agent generates evidence-based justifications rather than fabricating facts.
+                </li>
+            </ul>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-dot" style="background:var(--db-color)"></div>Phase 1: Resume Ingestion & Vector DB
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:var(--src-color)"></div>Phase 2: Semantic Retrieval
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:var(--llm-color)"></div>Phase 3: Context Building & Groq LLM
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:var(--multi-color)"></div>Phase 4: Optional Council
+                Multi-Rater
+            </div>
+        </div>
+
+        <!-- 4-Column Layout -->
+        <div class="pipelines">
+
+            <!-- 1. DB & Chunking -->
+            <div class="pipeline">
+                <div class="pipeline-label db">1 🗄️ Ingestion &amp; FAISS DB</div>
+                <div class="pipeline-body db">
+
+                    <div class="node node-process db">
+                        <span class="node-file">resume_search.parser</span>
+                        <span class="node-label"><code>parse_resume(file_path)</code><br><span
+                                style="opacity:0.6; font-size:10px">Read PDF/DOCX via TextExtractor</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line db"></div>
+                        <div class="arrow-head db"></div>
+                    </div>
+
+                    <div class="node node-process db">
+                        <span class="node-file">metadata_extractor.py</span>
+                        <span class="node-label"><code>extract_metadata(text)</code><br><span
+                                style="opacity:0.6; font-size:10px">LLM identifies Name, Skills, Role</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line db"></div>
+                        <div class="arrow-head db"></div>
+                    </div>
+
+                    <div class="node node-process db">
+                        <span class="node-file">resume_search.chunker</span>
+                        <span class="node-label"><code>chunk_resume(text, name)</code><br><span
+                                style="opacity:0.6; font-size:10px">Split by regex Headings &amp; Size</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line db"></div>
+                        <div class="arrow-head db"></div>
+                    </div>
+
+                    <div class="node node-process db">
+                        <span class="node-label">Inject Metadata into Chunks<br><span
+                                style="opacity:0.6; font-size:10px">Attach candidate name, role, etc.</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line db"></div>
+                        <div class="arrow-head db"></div>
+                    </div>
+
+                    <div class="node node-process db">
+                        <span class="node-file">resume_search.embeddings</span>
+                        <span class="node-label"><code>SentenceTransformer.encode()</code><br><span
+                                style="opacity:0.6; font-size:10px">Vectorize chunk strings</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line db"></div>
+                        <div class="arrow-head db"></div>
+                    </div>
+
+                    <div class="node node-terminal success">
+                        <code>FAISS.IndexFlatIP.add()</code><br>Store faiss_index.bin
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 2. Semantic Search -->
+            <div class="pipeline" style="animation-delay: 0.3s;">
+                <div class="pipeline-label src">2 🔍 Retriever Engine</div>
+                <div class="pipeline-body src">
+
+                    <div class="node node-process src">
+                        <span class="node-file">JD Manager (Sheets)</span>
+                        <span class="node-label">Fetch <i>Search=True</i> JD</span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line src"></div>
+                        <div class="arrow-head src"></div>
+                    </div>
+
+                    <div class="node node-process src">
+                        <span class="node-file">rag_pipeline.py</span>
+                        <span class="node-label"><code>search_resumes(query, TOP_K)</code><br><span
+                                style="opacity:0.6; font-size:10px">Initialize RAG Pipeline</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line src"></div>
+                        <div class="arrow-head src"></div>
+                    </div>
+
+                    <div class="node node-process src">
+                        <span class="node-file">resume_search.retriever</span>
+                        <span class="node-label"><code>faiss_search(query, k*3)</code><br><span
+                                style="opacity:0.6; font-size:10px">Encode Query &gt; Cosine Distance
+                                Search</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line src"></div>
+                        <div class="arrow-head src"></div>
+                    </div>
+
+                    <div class="node node-process src">
+                        <span class="node-file">resume_search.retriever</span>
+                        <span class="node-label"><code>_group_by_resume(chunks)</code><br><span
+                                style="opacity:0.6; font-size:10px">Group disjointed chunks by Candidate</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line src"></div>
+                        <div class="arrow-head src"></div>
+                    </div>
+
+                    <div class="node node-process src">
+                        <span class="node-label">Sort Candidates by <i>best_score</i><br><span
+                                style="opacity:0.6; font-size:10px">Trim list down to defined TOP_K</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line src"></div>
+                        <div class="arrow-head src"></div>
+                    </div>
+
+                    <div class="node node-terminal info"
+                        style="border-color:rgba(110,142,251,0.5); background:rgba(110,142,251,0.1); color:#c7d2fe;">
+                        Return <code>retrieved</code> context JSON
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 3. LLM Analysis -->
+            <div class="pipeline" style="animation-delay: 0.4s;">
+                <div class="pipeline-label llm">3 🤖 Context &amp; Groq LLM</div>
+                <div class="pipeline-body llm">
+
+                    <div class="node node-process llm">
+                        <span class="node-file">rag_pipeline.py (Step 2)</span>
+                        <span class="node-label">Format Context String<br><span
+                                style="opacity:0.6; font-size:10px">Attach top 3 chunks (500 chars max)</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line llm"></div>
+                        <div class="arrow-head llm"></div>
+                    </div>
+
+                    <div class="node node-process llm">
+                        <span class="node-file">rag_pipeline.py (Step 3)</span>
+                        <span class="node-label">Build Recruiter Prompt<br><span
+                                style="opacity:0.6; font-size:10px">Inject Query &amp; Resume Context
+                                String</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line llm"></div>
+                        <div class="arrow-head llm"></div>
+                    </div>
+
+                    <div class="node node-process llm">
+                        <span class="node-file">rag_pipeline.py <code>_call_groq</code></span>
+                        <span class="node-label">HTTP POST to Groq API<br><span
+                                style="opacity:0.6; font-size:10px">Model: Llama-3.1-8b-instant (t: 0.2)</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line llm"></div>
+                        <div class="arrow-head llm"></div>
+                    </div>
+
+                    <div class="node node-process llm">
+                        <span class="node-file">rag_pipeline.py <code>_clean_response</code></span>
+                        <span class="node-label">Regex Strip Formatting<br><span
+                                style="opacity:0.6; font-size:10px">Remove &lt;think&gt; tags and ```
+                                markdown</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line llm"></div>
+                        <div class="arrow-head llm"></div>
+                    </div>
+
+                    <div class="node node-process llm">
+                        <span class="node-label">Assemble Final Results Map<br><span
+                                style="opacity:0.6; font-size:10px">Includes <i>llm_analysis</i> string</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line llm"></div>
+                        <div class="arrow-head llm"></div>
+                    </div>
+
+                    <div class="node node-terminal success"
+                        style="border-color:rgba(245,166,35,0.5); background:rgba(245,166,35,0.1); color:#fef08a;">
+                        UI Dashboard Updates
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 4. Multi Multi-Rater -->
+            <div class="pipeline" style="animation-delay: 0.5s;">
+                <div class="pipeline-label multi">4 💬 AI Council Add-on</div>
+                <div class="pipeline-body multi">
+
+                    <div class="node node-process multi">
+                        <span class="node-file">rag_pipeline.py (Step 5)</span>
+                        <span class="node-label">User triggers Multi-Rater?</span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line multi"></div>
+                        <div class="arrow-head multi"></div>
+                    </div>
+
+                    <div class="node node-process multi">
+                        <span class="node-file">multi_rater.py <code>Round 1</code></span>
+                        <span class="node-label">Independent Calling<br><span
+                                style="opacity:0.6; font-size:10px">Parallel threads to Groq/Gemini/Ollama</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line multi"></div>
+                        <div class="arrow-head multi"></div>
+                    </div>
+
+                    <div class="node node-process multi">
+                        <span class="node-file">multi_rater.py <code>Round 2</code></span>
+                        <span class="node-label">Debate Round<br><span style="opacity:0.6; font-size:10px">Agents
+                                prompted with other agents' scores</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line multi"></div>
+                        <div class="arrow-head multi"></div>
+                    </div>
+
+                    <div class="node node-process multi">
+                        <span class="node-file">multi_rater.py <code>Round 3</code></span>
+                        <span class="node-label">Chairman Synthesis<br><span style="opacity:0.6; font-size:10px">Groq
+                                summarizes the responses and computes final Consensus Score</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line multi"></div>
+                        <div class="arrow-head multi"></div>
+                    </div>
+
+                    <div class="node node-process multi">
+                        <span class="node-label">Attach <i>panel_rating</i> Object<br><span
+                                style="opacity:0.6; font-size:10px">Append properties to Search Candidate
+                                dict</span></span>
+                    </div>
+                    <div class="connector">
+                        <div class="arrow-line multi"></div>
+                        <div class="arrow-head multi"></div>
+                    </div>
+
+                    <div class="node node-terminal success"
+                        style="border-color:rgba(255,107,157,0.5); background:rgba(255,107,157,0.1); color:#fce7f3;">
+                        Return Augmented Candidate Profile
+                    </div>
+
+                </div>
+            </div>
+
+        </div><!-- end .pipelines -->
+
+        <!-- Footer -->
+        <div
+            style="text-align:center; margin-top:48px; font-size:11.5px; color:var(--text-muted); letter-spacing:0.06em; opacity:0.6;">
+            RAG Technical Process Architecture · Derived directly from code execution paths in
+            <code>rag_pipeline.py</code>
+        </div>
+
+    </div>
+</body>
+
+</html>

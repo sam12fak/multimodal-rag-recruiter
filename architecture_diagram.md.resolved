@@ -1,0 +1,86 @@
+# AI HR Suite Architecture
+
+Below is the Mermaid.js code representing the architecture of the AI HR Suite project. 
+You can copy the code block below and paste it into Claude, ChatGPT, or the [Mermaid Live Editor](https://mermaid.live/) to generate a JPG/PNG diagram.
+
+```mermaid
+graph TD
+    %% Main User
+    User((HR / Recruiter))
+
+    %% UI Panel (Streamlit)
+    subgraph UI_Layer [Streamlit UI Frontend]
+        Dashboard[main_dashboard.py\nCentral Hub]
+        Page1[1. Cognitive Curator\nDocument Data Extraction]
+        Page2[2. JD Manager\nJob Description Control]
+        Page3[3. RAG Resume Search\nCandidate Retrieval Engine]
+        Page4[4. AI Council\nResume Rater & Debater]
+        
+        Dashboard -.-> Page1
+        Dashboard -.-> Page2
+        Dashboard -.-> Page3
+        Dashboard -.-> Page4
+    end
+
+    %% Backend Processing (resume_search module)
+    subgraph Core_Engine [Python Processing Core]
+        Parser[Document Parser\npdf/docx]
+        Indexer[Chunker & Embedder\nsentence-transformers]
+        RAG[RAG Pipeline]
+        Council[Multi-Rater Engine]
+        Sheets[Google Sheets Client]
+    end
+
+    %% Data Storage Layer
+    subgraph Storage [Data & Storage]
+        LocalDir[(Local Resumes Dir)]
+        VectorDB[(ChromaDB\nVector Database)]
+        GSheets[(Google Sheets\nMaster JD DB)]
+    end
+
+    %% External APIs Layer
+    subgraph External_LLMs [External LLM Services]
+        Groq[Groq API\nLLaMa 3 - Core/Analyst/Chairman]
+        Gemini[Google Gemini API\nStrategist Persona]
+        Ollama[Local Ollama\nMentor Persona]
+    end
+
+    %% Data flow mapping
+    User -->|Interacts with| Dashboard
+
+    %% Page 1 Flow
+    Page1 -->|Uploads PDF/Runs Check| Parser
+    Page1 -->|Prompts for Validation| Groq
+
+    %% Page 2 Flow
+    Page2 <-->|Fetch/Update 'Active' JDs| Sheets
+    Sheets <--> GSheets
+
+    %% Page 3 Flow
+    Page3 -->|Uploads Resumes| LocalDir
+    LocalDir --> Parser
+    Parser --> Indexer
+    Indexer -->|Stores Vector Embeddings| VectorDB
+    Page3 -->|Triggers Search| RAG
+    Sheets -.->|Active JDs as Queries| RAG
+    RAG <-->|Semantic Similarity| VectorDB
+    RAG -->|Generates Insight| Groq
+
+    %% Page 4 Flow
+    Page4 -->|Evaluates Candidate| Council
+    Council -->|Debate Round 1 & 2| Groq
+    Council -->|Debate Round 1 & 2| Gemini
+    Council -->|Debate Round 1 & 2| Ollama
+    Council -->|Round 3 Verdict| Groq
+
+    %% Styling
+    classDef ui fill:#1e293b,stroke:#6366f1,stroke-width:2px,color:#fff;
+    classDef process fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#fff;
+    classDef storage fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#fff;
+    classDef external fill:#4c1d95,stroke:#a78bfa,stroke-width:2px,color:#fff;
+
+    class Dashboard,Page1,Page2,Page3,Page4 ui;
+    class Parser,Indexer,RAG,Council,Sheets process;
+    class LocalDir,VectorDB,GSheets storage;
+    class Groq,Gemini,Ollama external;
+```

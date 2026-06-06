@@ -1,0 +1,2 @@
+python -m streamlit run st_main.py
+python -m streamlit run main_dashboard.py

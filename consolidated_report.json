@@ -1,0 +1,78 @@
+{
+  "form_name": "General Document Extraction",
+  "fields": [
+    {
+      "field": "document date",
+      "found": true,
+      "value": "2023",
+      "data_present": true,
+      "confidence": 80
+    },
+    {
+      "field": "reference number",
+      "found": false,
+      "value": "",
+      "data_present": false,
+      "confidence": 0
+    },
+    {
+      "field": "sender name",
+      "found": true,
+      "value": "Arjun Mehta",
+      "data_present": true,
+      "confidence": 100
+    },
+    {
+      "field": "summary",
+      "found": true,
+      "value": "Highly motivated management graduate seeking an opportunity to leverage analytical thinking, strategic planning, and organizational skills in a dynamic corporate environment. Interested in roles that offer exposure to business strategy, analytics, and operational excellence.",
+      "data_present": true,
+      "confidence": 95
+    },
+    {
+      "field": "work experience",
+      "found": true,
+      "value": "Business Operations Intern at ABC Consulting Pvt. Ltd. | Bengaluru (Jan 2025 \u2013 Mar 2025)",
+      "data_present": true,
+      "confidence": 80
+    },
+    {
+      "field": "skills",
+      "found": true,
+      "value": "Business Analysis & Reporting, Advanced MS Excel & PowerPoint, Process Documentation, Stakeholder Coordination, Presentation & Communication Skills, Basic Data Interpretation",
+      "data_present": true,
+      "confidence": 90
+    },
+    {
+      "field": "certifications",
+      "found": true,
+      "value": "Business Analytics Fundamentals \u2013 Online Certification, Advanced Excel for Management Professionals",
+      "data_present": true,
+      "confidence": 100
+    },
+    {
+      "field": "linkedin profile",
+      "found": true,
+      "value": "linkedin.com/in/arjunmehta",
+      "data_present": true,
+      "confidence": 100
+    },
+    {
+      "field": "payment terms",
+      "found": false,
+      "value": "",
+      "data_present": false,
+      "confidence": 0
+    },
+    {
+      "field": "due date",
+      "found": false,
+      "value": "",
+      "data_present": false,
+      "confidence": 0
+    }
+  ],
+  "missing_required_fields": [],
+  "application_complete": true,
+  "overall_confidence": 64.5
+}

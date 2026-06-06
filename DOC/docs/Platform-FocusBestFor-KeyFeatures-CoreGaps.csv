@@ -1,0 +1,8 @@
+"Platform","Focus/Best For","Key Features","Core Gaps"
+"Hiver","Team collaboration","Shared inbox, automations, AI summarizer, sentiment analysis","Limited support for diverse file formats; basic completeness checks"
+"MailMaestro","Fast drafting","AI summarization, meeting scheduling, priority inbox","Primarily email-focused, lacks deep file/DB support, limited on missing info"
+"Superhuman","Personal productivity","Speed, templates, reminders, read tracking","Email-specific, no completeness check, narrow data support"
+"Clean Email","Bulk cleanup","Auto-clean, filters, unsubscribes, sender block","Focus on decluttering, not completeness or multi-sector use"
+"SaneBox","Inbox filtering","Folder sorting, priority filter, reminders","No deep file/email completeness logic, limited format support"
+"Buzz Mail","Modern team work","AI filtering, prioritization, summaries, privacy focus","Lacks detection of missing info, email-centric only"
+"Missive","Teams/Collaboration","Shared inbox, chat/tasks, automation, AI assist","No file completeness or multi-format advanced features"

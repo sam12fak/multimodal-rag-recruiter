@@ -1,0 +1,22 @@
+Study / Source,Application Area,Key Contributions,Gaps Addressed by AI-AgentX
+Springer Abstract,"HR automation (payroll, onboarding, scheduling)",Automates routine HR procedures; improves hiring and engagement,Adds NLP + OCR for structured/unstructured data; broadens scope across domains
+IEEE Abstract (Arora et al.),"Talent acquisition, performance enhancement",AI supports predictive analytics; boosts proficiency/productivity,Provides intelligent notifications; seamless data validation and error detection
+IEEE Abstract (ICDT 2024),Multi-domain HRM; cognitive development,Examines automation efficacy; reduces administrative burden,"Real-time feedback, scalable multi-sector support, document and DB processing"
+IEEE Abstract (Krishnan et al.),Organizational culture/training effectiveness,Highlights culture’s role in tech adoption; stresses communication,Integrates communication channels; cross-sector adaptability and training insights
+Literature on Intelligent Agents,File/email/database analysis,Natural language understanding; automates data extraction/validation,Direct integration of NLP/OCR for multiple formats; real-time notification
+Literature on Web Scraping for HR,Candidate shortlisting,Automates resume/job match; reduces recruiter workload,Increases accuracy and efficiency within hiring workflows
+Recent Work on SDG-Aligned AI,"Education, e-commerce, banking",Encourages operational and environmental efficiency,Strategic alignment with SDG goals; supports innovation and inclusion
+,,,
+,,,
+,,,
+,,,
+,,,
+Feature / Challenge,Existing Solutions (from Literature Review),Gaps in Existing Solutions,How AI-AgentX Addresses the Gaps
+Multi-format Data Handling,"Often focused on structured data (HRMS, databases) or limited document types","Poor support for unstructured data, mixed file formats","Uses NLP & OCR to analyze both structured/unstructured data (PDF, DOCX, CSV, SQL)"
+Automation Scope,"Automates repetitive HR tasks (payroll, scheduling, onboarding); less attention to cross-domain needs","Most are HR-centric, lack easy cross-sector and multi-domain adaptation","Designed to be scalable for education, government, banking, e-commerce, etc."
+Real-time Feedback & Notification,Limited alert systems; mostly dashboards or static reports,Delayed reporting; misses immediate user/sender notification on missing info,Real-time feedback and auto-notification for identified errors/omissions
+End-to-end Data Validation,Partial validation in many tools; manual checks still required,Manual verification prone to errors; not fully automated,Full automation: continuously scans files/emails/databases for validation
+Integration & Scalability,Solutions often require complex integration or workforce retraining,Poor integration across platforms; costly and not lightweight,Lightweight agent; easy plug-in across channels and sectors
+Web Scraping for HR/Talent,Mostly limited to resume keyword matching; some AI-based screeners,"Shallow parsing, misses context and deeper qualifications","Advanced, customizable web-scraping with AI-driven shortlist generation"
+Communication & Employee Engagement,"Enhances engagement via analytics, but lacks individualized communication/alerts","One-size-fits-all communication, limited personalization","Notifies individual users/senders with specific, personalized updates/instructions"
+Sustainability and SDG Impact,"Addresses productivity and efficiency, but may lack explicit SDG alignment",Limited attention to cross-domain SDG contributions,"Explicitly mapped to SDG 4, 8, 9, and 17 with features supporting each"

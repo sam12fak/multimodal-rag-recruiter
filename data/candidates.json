@@ -1,0 +1,38 @@
+[
+  {
+    "id": "C-1001",
+    "name": "Alex Rodriguez",
+    "role": "Senior ML Engineer",
+    "applied_date": "2026-04-10",
+    "stage": "Applied",
+    "score": null,
+    "notes": "Strong background in TensorFlow"
+  },
+  {
+    "id": "C-1002",
+    "name": "Sarah Chen",
+    "role": "Frontend Developer",
+    "applied_date": "2026-04-15",
+    "stage": "Screening",
+    "score": 85,
+    "notes": "Great portfolio, knows React and Vue"
+  },
+  {
+    "id": "C-1003",
+    "name": "Michael Chang",
+    "role": "Data Scientist",
+    "applied_date": "2026-04-20",
+    "stage": "Interview",
+    "score": 92,
+    "notes": "Completed take-home assignment flawlessly"
+  },
+  {
+    "id": "C-1004",
+    "name": "Emily Davis",
+    "role": "HR Generalist",
+    "applied_date": "2026-04-25",
+    "stage": "Offered",
+    "score": 88,
+    "notes": "Excellent cultural fit"
+  }
+]

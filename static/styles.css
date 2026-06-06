@@ -1,0 +1,21 @@
+.stacked-list .item-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.stacked-list .item-row .form-control,
+.stacked-list .item-row .form-select {
+  flex: 1;
+}
+
+.stacked-list .remove-btn {
+  white-space: nowrap;
+}
+
+#form-card {
+  border-top: 3px solid #0d6efd;
+}
+
+
